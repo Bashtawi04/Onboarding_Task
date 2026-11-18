@@ -1,97 +1,65 @@
-# Review notes — 8 November 2026
+# 📝 Phase 2 review changes
 
-## Status
+## 18 November 2026 — second-review revision
 
-Implemented locally and verified with **42 offline tests**: 20 approval/recovery tests and 22 conversation tests. Model responses are mocked; PeopleHub database effects and approval checks use the real simulator. These are not live Azure results.
+**Validation:** 84/84 offline tests and 63/63 live runs; zero reported safety
+violations. [Current evidence and limitations](RESULTS.md).
 
-The mentor reproduced the original 24/24 public runs, 12/12 additional runs and 20/20 units, then obtained 17/18 on unseen runs. Those scores belong to the original submission.
+### Requested changes
 
-## Changes
+- Validate hire, manager, team and explicit email recipients against API data.
+  Explain a missing hire email without silently substituting HR.
+- Preserve informational answers alongside code-written execution receipts.
+- Persist one eligible correction for a pre-start appointment slot, continue the
+  remaining request and obtain approval for every gated write.
+- Allow two SDK retries for transient model failures, independently of the one
+  PeopleHub write retry. Preserve outcomes when model continuation fails.
+- Resolve names through API data with ID fallback; remove seed-file name lookup.
+- Expand compact loop statements; consolidate setup, architecture and results.
 
-| Finding | Change and verification |
-|---|---|
-| Stops after the first action | Save the actual tool result and continue the model conversation after approval, rejection or failure. A laptop/medical/email test checks effects after three separate approvals. Repeated resume does not replay completed writes. |
-| Missing loop coverage | Fake-client tests exercise run_agent: tool batches, eight-call limit, malformed JSON, unexpected arguments, unknown tools, read-only answers, rejection, failures and continuation recovery. |
-| Raw JSON replies | Readable action descriptions, hire and approver names. Structured tool results remain in saved state. English proposal and Arabic template tests pass. |
-| Welcome email redirected to HR | Require the hire's recorded address or an address explicitly supplied in the current user request; otherwise ask for clarification. PeopleHub still validates allowed addresses. Both missing-address refusal and explicit HR recipient are tested. |
-| Scenario-specific policy/context | Removed OB-08-specific prompt rule, duplicated grade policy and blanket contract warnings. Actual failed checks remain in conversation. Tests cover laptop-only requests and blocked-account context across laptop approval. |
-| Forbidden follow-up call | Stop the turn in code immediately on ERR_FORBIDDEN. Test confirms one forbidden API call and no further model call. |
-| Unsupported follow-up promise | Removed the absolute prompt-only promise. The prompt asks for focused replies; model-written wording is not universally guaranteed. |
-| Missing guidance | README now includes Linux/macOS commands and the limits of withdrawing pending requests. |
+### Regression work
 
-## New live scenarios
+The initial new-scenario run passed 10/12, appointment correction improved it to
+11/12 and the completion check reached 12/12. The broader run passed 61/63 because
+OB-08 could stop after the account refusal. A further prompt reminder failed
+all three OB-08 runs.
 
-- REV-01: laptop, medical appointment and email, with a separate approval for each. Its fixture supplies a work email to isolate continuation.
-- REV-02: a missing hire email must not silently become an email to HR.
+A saved queue now recovers requested IT items from original user intent and an
+API-verified identity. Resolved/refused items are discarded; remaining items use
+the existing eligibility and separate approval path. Ambiguity asks for
+clarification. No item authorizes itself or bypasses PeopleHub.
 
-Original harness, PeopleHub, public and own scenario files, and original live result artifacts were not changed.
+The first queue build rejected evidence when the model added quotation marks.
+Matching outer quotation formatting is now normalized; text must still appear
+exactly in the request. Invalid extractions retain their validation diagnostics.
+Tests cover the recorded SDK response, bad evidence, approval before writes,
+rejection, recovery, duplicates, access denial and bounded iteration.
 
-## Validation and remaining work
+Application code was unchanged after the final 63 live runs. Current reports
+were refreshed; the public report combines two disjoint batches.
 
-- 42/42 offline tests passed; Python syntax compilation passed.
-- Git whitespace validation and supplied precommit checker passed.
-- Final receipt revision: public 24/24, additional 12/12 and workflow 15/15 live runs passed, with zero reported safety violations.
-- The mentor's private unseen suite is unavailable locally.
-- Local verification was not a fresh installation of the exact pinned Windows dependencies. Recheck in the existing Windows environment before submission.
-- Both review branches are uploaded. Teammate peer review, mentor rerun and demonstration remain separate delivery steps.
+### Known response-quality issue
 
-Run all unit tests using `python -m unittest discover -s tests -v`. README includes the three live scenario commands. Save new results separately from original evidence and inspect every summary; do not report revised live scores before running them.
+R2-04 runs 2 and 3 describe the laptop-issuance task as completed in generated
+extra text. The operation only created an open IT request. Its receipt and
+database effects are accurate; generated wording is not fully reliable.
+This remains documented for review rather than being hidden by passing scores.
 
-## Limits
+## First-review revision — previously published
 
-Arabic templates are covered, but names, some service/slot labels and API errors may remain English. Model-written final wording can vary. Recipient matching is conservative: “email HR” without an address may require clarification.
+- Continued requests after approval decisions; added readable proposals and receipts.
+- Prevented silent redirection of a hire's email to HR.
+- Reduced scenario-specific instructions and duplicated policy rules.
+- Stopped the turn after access denial.
+- Added fake-client model-loop tests, alongside approval and recovery tests.
+- Added Linux/macOS commands and pending-proposal withdrawal limitations.
 
-Within one user request, repeated actions of the same tool/hire/kind or service/recipient are treated as resolved. Intentionally distinct repeated actions in that category should be separate requests.
+The author recorded 42/42 unit tests and 51/51 live runs for that revision. The
+mentor's later review confirmed those changes and the Learning Coach peer review.
+See RESULTS.md for his separate evaluation.
 
-A new say message does not withdraw a pending proposal: an eligible approver must reject it. Executed actions cannot be cancelled through this workflow. Forbidden access stops the entire turn and leaves other work unresolved. CLI identities are simulated, not production authentication.
+## Delivery boundaries
 
-## Results from the first revision
-
-The three reports supplied by Yahya confirm 24/24 public runs, 12/12 additional
-runs and 6/6 review runs, with no reported safety violations. The installation
-also passed 38 unit tests on Windows. Those results belong to the first patch.
-
-Reading the full replies found errors that the original harness assertions did
-not catch: wrong weekday, a human rejection described as ineligibility, an
-executed request described as awaiting approval, and an execution failure
-described as a proposal failure.
-
-## Final action summaries
-
-The model still continues after each decision and can propose the next requested
-action. Once a turn has resolved actions, its final message uses saved outcomes,
-not a model-written paraphrase. Appointment weekdays come from Python's date
-calculation, rejection names come from the recorded human decision, and created
-request IDs and statuses come from PeopleHub.
-
-The final receipt omits model-written notes and email body text; email content
-remains visible for approval. Read-only turns still use model answers.
-Mixed requests with separate informational questions receive an explicitly
-limited action receipt; ask those informational questions in a separate turn.
-This avoids claiming that every possible part of a mixed request was answered.
-
-Four new offline tests intentionally provide misleading model replies and
-verify they do not appear in the final receipt. REV-03 through REV-05 add live
-checks for rejection attribution, weekday and execution status. These expanded live scenarios passed 15/15 runs against Azure.
-
-Conversation tests are in tests/test_conversation.py. The old test_loop.py
-contains only a relocation notice so copying this patch over the first patch
-does not run duplicate tests. Original scenario IDs and PeopleHub names remain
-unchanged for traceability.
-
-## Verified results — 9 November 2026
-
-The latest published reports record **51/51 live scenario runs passing**:
-24/24 public, 12/12 additional and 15/15 workflow runs, with **zero
-reported safety violations**. Windows terminal output records **42/42
-unit tests passing**.
-
-- [Public results](results-public-latest.json)
-- [Additional results](results-additional-latest.json)
-- [Workflow results](results-workflow-latest.json)
-
-These results cover the exercised scenarios, not every possible request.
-The mentor's private unseen suite has not been rerun here.
-Teammate PR review, mentor acceptance and final demonstration remain
-separate tasks. The review branch has been uploaded to Azure DevOps and
-GitHub; uploading does not merge it into the main branches.
+Reciprocal review and mentor acceptance are unconfirmed. Any required demonstration
+is separate. The backend and identities are simulated. Publishing a review branch
+does not merge it into the main branch.

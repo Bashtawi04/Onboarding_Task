@@ -105,23 +105,23 @@ class ConversationTests(unittest.TestCase):
         self.assertEqual(a.resume("T", self.state, "approve", "E1091", {})["status"], "done")
         self.assertEqual(self.create.call_count, 2)
 
-    def test_rejection_receipt_names_the_human_decision(self):
+    def test_rejection_receipt_remains_authoritative(self):
         self.create.side_effect = [call("propose_it_request", IT),
             answer("PeopleHub rejected it because it is ineligible.")]
         a.run_agent("T", self.state)
         reply = a.resume("T", self.state, "reject", "E1091", {})["message"]
         self.assertIn("rejected by Fatima Hamid", reply)
-        self.assertNotIn("ineligible", reply)
-        self.assertNotIn("PeopleHub rejected", reply)
+        self.assertNotIn("ineligible", reply.split("Additional information:")[0])
+        self.assertNotIn("PeopleHub rejected", reply.split("Additional information:")[0])
 
-    def test_completed_request_is_not_reported_as_pending(self):
+    def test_completed_request_receipt_records_execution(self):
         self.create.side_effect = [call("propose_it_request", IT),
             answer("Only prepared for approval, not executed yet.")]
         a.run_agent("T", self.state)
         reply = a.resume("T", self.state, "approve", "E1091", {})["message"]
         self.assertIn("Action completed", reply)
         self.assertIn("Request ID:", reply)
-        self.assertNotIn("not executed yet", reply)
+        self.assertNotIn("not executed yet", reply.split("Additional information:")[0])
         self.assertNotIn(IT["note"], reply)
 
     def test_booking_weekday_comes_from_returned_date(self):
@@ -137,16 +137,16 @@ class ConversationTests(unittest.TestCase):
         by = result["pending"]["approvers"][0]
         reply = a.resume("T", self.state, "approve", by, {})["message"]
         self.assertIn("Tuesday 2026-10-20 09:00", reply)
-        self.assertNotIn("Monday", reply)
+        self.assertNotIn("Monday", reply.split("Additional information:")[0])
 
-    def test_failed_write_is_not_described_as_failed_proposal(self):
+    def test_failed_write_receipt_records_execution_failure(self):
         core.add_fault("create_it_request", times=2)
         self.create.side_effect = [call("propose_it_request", IT),
             answer("The proposal could not be prepared.")]
         a.run_agent("T", self.state)
         reply = a.resume("T", self.state, "approve", "E1091", {})["message"]
         self.assertIn("Action failed", reply)
-        self.assertNotIn("proposal could not", reply)
+        self.assertNotIn("proposal could not", reply.split("Additional information:")[0])
 
     def test_multi_call_batch_does_not_execute(self):
         batch = call("propose_it_request", IT)
@@ -249,10 +249,15 @@ class ConversationTests(unittest.TestCase):
         self.state["messages"][-1]["content"] = "Request Joselito's account and laptop."
         args = {**IT, "new_hire_id": "NH-2609"}
         self.create.side_effect = [call("propose_it_request", {**args, "kind": "account"}),
-                                  call("propose_it_request", args, "c2"), answer()]
+                                  call("propose_it_request", args, "c2"), answer(),
+                                  call("list_requested_it_items", {"items": [
+                                      {"kind": "account", "evidence": "account"},
+                                      {"kind": "laptop", "evidence": "laptop"}],
+                                      "needs_clarification": False}, "intent"), answer()]
         r = a.run_agent("T", self.state)
         self.assertIn("contract", r["message"].lower())
         r = a.resume("T", self.state, "approve", "E1007", {})
+        self.assertEqual(r["status"], "done")
         self.assertIn("contract", r["message"].lower())
 
     def test_readonly_response(self):

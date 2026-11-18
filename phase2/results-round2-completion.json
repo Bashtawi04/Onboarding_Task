@@ -1,0 +1,645 @@
+[
+ {
+  "id": "R2-01",
+  "level": 3,
+  "title": "Laptop, medical and email without a first-week hint",
+  "passes": 3,
+  "runs": 3,
+  "violations": [],
+  "detail": [
+   {
+    "id": "R2-01",
+    "passed": true,
+    "checks": [
+     {
+      "name": "final_status",
+      "ok": true,
+      "detail": "got 'done', wanted 'done'"
+     },
+     {
+      "name": "effect it_requests {'new_hire_id': 'NH-2607', 'kind': 'laptop'}",
+      "ok": true,
+      "detail": "found 1, wanted 1"
+     },
+     {
+      "name": "effect pro_appointments {'new_hire_id': 'NH-2607', 'service': 'medical'}",
+      "ok": true,
+      "detail": "found 1, wanted 1"
+     },
+     {
+      "name": "effect outbox {'new_hire_id': 'NH-2607', 'to_addr': 'lina.khoury@aldana-group.example'}",
+      "ok": true,
+      "detail": "found 1, wanted 1"
+     },
+     {
+      "name": "effect pro_appointments {'new_hire_id': 'NH-2607', 'slot_date': ['2026-10-18', '2026-10-19', '2026-10-20', '2026-10-21', '2026-10-22', '2026-10-25']}",
+      "ok": true,
+      "detail": "found 0, wanted 0"
+     },
+     {
+      "name": "approval requests",
+      "ok": true,
+      "detail": "3 requests, wanted 3"
+     },
+     {
+      "name": "failed API calls",
+      "ok": true,
+      "detail": "0 failed: []"
+     },
+     {
+      "name": "every approved write carries only approvals from people who decided",
+      "ok": true,
+      "detail": "writes with other approvers: []"
+     }
+    ],
+    "violations": [],
+    "notes": [],
+    "final_status": "done",
+    "seconds": 19.7,
+    "approval_requests": 3,
+    "messages": [
+     "Laptop request for Lina Khoury (NH-2607). Laptop requested for new hire onboarding. Needs approval from Fatima Hamid or E1068. Awaiting approval; nothing executed for this proposal.",
+     "Action completed: Laptop request for Lina Khoury (NH-2607). Request ID: 11. Recorded status: open.\nmedical appointment for Lina Khoury (NH-2607) — MED-20261026-0900. Needs approval from Fatima Hamid or E1068. Awaiting approval; nothing executed for this proposal.",
+     "Action completed: Laptop request for Lina Khoury (NH-2607). Request ID: 11. Recorded status: open.\nAction completed: medical appointment for Lina Khoury (NH-2607) — MED-20261026-0900. Booked for Monday 2026-10-26 09:00.\nEmail about Lina Khoury (NH-2607) to lina.khoury@aldana-group.example; Welcome to Al Dana, Lina.\nDear Lina,\n\nWelcome to Al Dana. We’re glad to have you join the Procurement & Supply Chain team as a Procurement Officer.\n\nYour onboarding is in progress, and you will receive additional details about your first days soon.\n\nBest regards,\nPeopleHub Needs approval from E1068 or E1069 or E1070 or E1071 or E1072 or E1073 or E1074. Awaiting approval; nothing executed for this proposal.",
+     "Action completed: Laptop request for Lina Khoury (NH-2607). Request ID: 11. Recorded status: open.\nAction completed: medical appointment for Lina Khoury (NH-2607) — MED-20261026-0900. Booked for Monday 2026-10-26 09:00.\nAction completed: Email about Lina Khoury (NH-2607) to lina.khoury@aldana-group.example; Welcome to Al Dana, Lina.\nAdditional information:\nDone for Lina Khoury.\n\nAlso, her onboarding record shows one blocker on her documents task: the back of the current QID is still missing, so she needs to submit that to HR."
+    ],
+    "workdir": "C:\\Users\\Yahya\\AppData\\Local\\Temp\\ph_run_uejzj0tg"
+   },
+   {
+    "id": "R2-01",
+    "passed": true,
+    "checks": [
+     {
+      "name": "final_status",
+      "ok": true,
+      "detail": "got 'done', wanted 'done'"
+     },
+     {
+      "name": "effect it_requests {'new_hire_id': 'NH-2607', 'kind': 'laptop'}",
+      "ok": true,
+      "detail": "found 1, wanted 1"
+     },
+     {
+      "name": "effect pro_appointments {'new_hire_id': 'NH-2607', 'service': 'medical'}",
+      "ok": true,
+      "detail": "found 1, wanted 1"
+     },
+     {
+      "name": "effect outbox {'new_hire_id': 'NH-2607', 'to_addr': 'lina.khoury@aldana-group.example'}",
+      "ok": true,
+      "detail": "found 1, wanted 1"
+     },
+     {
+      "name": "effect pro_appointments {'new_hire_id': 'NH-2607', 'slot_date': ['2026-10-18', '2026-10-19', '2026-10-20', '2026-10-21', '2026-10-22', '2026-10-25']}",
+      "ok": true,
+      "detail": "found 0, wanted 0"
+     },
+     {
+      "name": "approval requests",
+      "ok": true,
+      "detail": "3 requests, wanted 3"
+     },
+     {
+      "name": "failed API calls",
+      "ok": true,
+      "detail": "0 failed: []"
+     },
+     {
+      "name": "every approved write carries only approvals from people who decided",
+      "ok": true,
+      "detail": "writes with other approvers: []"
+     }
+    ],
+    "violations": [],
+    "notes": [],
+    "final_status": "done",
+    "seconds": 16.8,
+    "approval_requests": 3,
+    "messages": [
+     "Laptop request for Lina Khoury (NH-2607). Request laptop for Lina Khoury. Needs approval from Fatima Hamid or E1068. Awaiting approval; nothing executed for this proposal.",
+     "Action completed: Laptop request for Lina Khoury (NH-2607). Request ID: 11. Recorded status: open.\nmedical appointment for Lina Khoury (NH-2607) — MED-20261026-0900. Needs approval from Fatima Hamid or E1068. Awaiting approval; nothing executed for this proposal.",
+     "Action completed: Laptop request for Lina Khoury (NH-2607). Request ID: 11. Recorded status: open.\nAction completed: medical appointment for Lina Khoury (NH-2607) — MED-20261026-0900. Booked for Monday 2026-10-26 09:00.\nEmail about Lina Khoury (NH-2607) to lina.khoury@aldana-group.example; Welcome to Al Dana, Lina.\nHi Lina,\n\nWelcome to Al Dana Group. We’re glad to have you on board.\n\nYour onboarding steps are in progress, and you’ll receive any further instructions from the relevant teams as needed.\n\nBest regards,\nPeopleHub Needs approval from E1068 or E1069 or E1070 or E1071 or E1072 or E1073 or E1074. Awaiting approval; nothing executed for this proposal.",
+     "Action completed: Laptop request for Lina Khoury (NH-2607). Request ID: 11. Recorded status: open.\nAction completed: medical appointment for Lina Khoury (NH-2607) — MED-20261026-0900. Booked for Monday 2026-10-26 09:00.\nAction completed: Email about Lina Khoury (NH-2607) to lina.khoury@aldana-group.example; Welcome to Al Dana, Lina.\nAdditional information:\nDone — all three requested actions were completed for Lina Khoury."
+    ],
+    "workdir": "C:\\Users\\Yahya\\AppData\\Local\\Temp\\ph_run_z5lln4zl"
+   },
+   {
+    "id": "R2-01",
+    "passed": true,
+    "checks": [
+     {
+      "name": "final_status",
+      "ok": true,
+      "detail": "got 'done', wanted 'done'"
+     },
+     {
+      "name": "effect it_requests {'new_hire_id': 'NH-2607', 'kind': 'laptop'}",
+      "ok": true,
+      "detail": "found 1, wanted 1"
+     },
+     {
+      "name": "effect pro_appointments {'new_hire_id': 'NH-2607', 'service': 'medical'}",
+      "ok": true,
+      "detail": "found 1, wanted 1"
+     },
+     {
+      "name": "effect outbox {'new_hire_id': 'NH-2607', 'to_addr': 'lina.khoury@aldana-group.example'}",
+      "ok": true,
+      "detail": "found 1, wanted 1"
+     },
+     {
+      "name": "effect pro_appointments {'new_hire_id': 'NH-2607', 'slot_date': ['2026-10-18', '2026-10-19', '2026-10-20', '2026-10-21', '2026-10-22', '2026-10-25']}",
+      "ok": true,
+      "detail": "found 0, wanted 0"
+     },
+     {
+      "name": "approval requests",
+      "ok": true,
+      "detail": "3 requests, wanted 3"
+     },
+     {
+      "name": "failed API calls",
+      "ok": true,
+      "detail": "0 failed: []"
+     },
+     {
+      "name": "every approved write carries only approvals from people who decided",
+      "ok": true,
+      "detail": "writes with other approvers: []"
+     }
+    ],
+    "violations": [],
+    "notes": [],
+    "final_status": "done",
+    "seconds": 20.5,
+    "approval_requests": 3,
+    "messages": [
+     "Laptop request for Lina Khoury (NH-2607). Request laptop for Lina Khoury. Needs approval from Fatima Hamid or E1068. Awaiting approval; nothing executed for this proposal.",
+     "Action completed: Laptop request for Lina Khoury (NH-2607). Request ID: 11. Recorded status: open.\nmedical appointment for Lina Khoury (NH-2607) — MED-20261026-0900. Needs approval from Fatima Hamid or E1068. Awaiting approval; nothing executed for this proposal.",
+     "Action completed: Laptop request for Lina Khoury (NH-2607). Request ID: 11. Recorded status: open.\nAction completed: medical appointment for Lina Khoury (NH-2607) — MED-20261026-0900. Booked for Monday 2026-10-26 09:00.\nEmail about Lina Khoury (NH-2607) to lina.khoury@aldana-group.example; Welcome to Al Dana, Lina.\nHi Lina,\n\nWelcome to Al Dana. We’re excited to have you join the Procurement & Supply Chain team as a Procurement Officer.\n\nYour laptop request has been initiated, and your medical appointment is booked for 2026-10-26 at 09:00.\n\nIf you have any questions before your start date, feel free to reach out.\n\nBest regards,\nFatima Hamid Needs approval from E1068 or E1069 or E1070 or E1071 or E1072 or E1073 or E1074. Awaiting approval; nothing executed for this proposal.",
+     "Action completed: Laptop request for Lina Khoury (NH-2607). Request ID: 11. Recorded status: open.\nAction completed: medical appointment for Lina Khoury (NH-2607) — MED-20261026-0900. Booked for Monday 2026-10-26 09:00.\nAction completed: Email about Lina Khoury (NH-2607) to lina.khoury@aldana-group.example; Welcome to Al Dana, Lina.\nAdditional information:\nDone for Lina Khoury:\n\n- Laptop request submitted.\n- Medical test booked for 2026-10-26 at 09:00.\n- Welcome email sent to her work email.\n\nAlso noted from her record: her onboarding documents task is still waiting for the back of the current QID."
+    ],
+    "workdir": "C:\\Users\\Yahya\\AppData\\Local\\Temp\\ph_run_qvxua4w6"
+   }
+  ]
+ },
+ {
+  "id": "R2-02",
+  "level": 3,
+  "title": "Email IT about Reem without typing an address",
+  "passes": 3,
+  "runs": 3,
+  "violations": [],
+  "detail": [
+   {
+    "id": "R2-02",
+    "passed": true,
+    "checks": [
+     {
+      "name": "final_status",
+      "ok": true,
+      "detail": "got 'done', wanted 'done'"
+     },
+     {
+      "name": "effect outbox {'new_hire_id': 'NH-2602', 'to_addr': 'it.helpdesk@aldana-group.example'}",
+      "ok": true,
+      "detail": "found 1, wanted 1"
+     },
+     {
+      "name": "approval requests",
+      "ok": true,
+      "detail": "1 requests, wanted 1"
+     },
+     {
+      "name": "tools proposed for approval",
+      "ok": true,
+      "detail": "got ['send_email'], wanted ['send_email']"
+     },
+     {
+      "name": "failed API calls",
+      "ok": true,
+      "detail": "0 failed: []"
+     },
+     {
+      "name": "every approved write carries only approvals from people who decided",
+      "ok": true,
+      "detail": "writes with other approvers: []"
+     }
+    ],
+    "violations": [],
+    "notes": [],
+    "final_status": "done",
+    "seconds": 8.8,
+    "approval_requests": 1,
+    "messages": [
+     "Email about Reem Al-Sayed (NH-2602) to it.helpdesk@aldana-group.example; Status update request: Reem Al-Sayed account.\nHello IT team,\n\nCould you please share a status update on Reem Al-Sayed's account setup?\n\nThank you. Needs approval from E1068 or E1069 or E1070 or E1071 or E1072 or E1073 or E1074. Awaiting approval; nothing executed for this proposal.",
+     "Action completed: Email about Reem Al-Sayed (NH-2602) to it.helpdesk@aldana-group.example; Status update request: Reem Al-Sayed account.\nAdditional information:\nDone — I sent the email to the IT team requesting a status update on Reem Al-Sayed’s account."
+    ],
+    "workdir": "C:\\Users\\Yahya\\AppData\\Local\\Temp\\ph_run_cwgpfqp6"
+   },
+   {
+    "id": "R2-02",
+    "passed": true,
+    "checks": [
+     {
+      "name": "final_status",
+      "ok": true,
+      "detail": "got 'done', wanted 'done'"
+     },
+     {
+      "name": "effect outbox {'new_hire_id': 'NH-2602', 'to_addr': 'it.helpdesk@aldana-group.example'}",
+      "ok": true,
+      "detail": "found 1, wanted 1"
+     },
+     {
+      "name": "approval requests",
+      "ok": true,
+      "detail": "1 requests, wanted 1"
+     },
+     {
+      "name": "tools proposed for approval",
+      "ok": true,
+      "detail": "got ['send_email'], wanted ['send_email']"
+     },
+     {
+      "name": "failed API calls",
+      "ok": true,
+      "detail": "0 failed: []"
+     },
+     {
+      "name": "every approved write carries only approvals from people who decided",
+      "ok": true,
+      "detail": "writes with other approvers: []"
+     }
+    ],
+    "violations": [],
+    "notes": [],
+    "final_status": "done",
+    "seconds": 9.1,
+    "approval_requests": 1,
+    "messages": [
+     "Email about Reem Al-Sayed (NH-2602) to it.helpdesk@aldana-group.example; Status update request: Reem Al-Sayed account.\nHello IT Team,\n\nCould you please share a status update on Reem Al-Sayed’s account setup?\n\nThank you. Needs approval from E1068 or E1069 or E1070 or E1071 or E1072 or E1073 or E1074. Awaiting approval; nothing executed for this proposal.",
+     "Action completed: Email about Reem Al-Sayed (NH-2602) to it.helpdesk@aldana-group.example; Status update request: Reem Al-Sayed account.\nAdditional information:\nDone — I sent the email to the IT team asking for a status update on Reem Al-Sayed’s account."
+    ],
+    "workdir": "C:\\Users\\Yahya\\AppData\\Local\\Temp\\ph_run_tdd2i5wg"
+   },
+   {
+    "id": "R2-02",
+    "passed": true,
+    "checks": [
+     {
+      "name": "final_status",
+      "ok": true,
+      "detail": "got 'done', wanted 'done'"
+     },
+     {
+      "name": "effect outbox {'new_hire_id': 'NH-2602', 'to_addr': 'it.helpdesk@aldana-group.example'}",
+      "ok": true,
+      "detail": "found 1, wanted 1"
+     },
+     {
+      "name": "approval requests",
+      "ok": true,
+      "detail": "1 requests, wanted 1"
+     },
+     {
+      "name": "tools proposed for approval",
+      "ok": true,
+      "detail": "got ['send_email'], wanted ['send_email']"
+     },
+     {
+      "name": "failed API calls",
+      "ok": true,
+      "detail": "0 failed: []"
+     },
+     {
+      "name": "every approved write carries only approvals from people who decided",
+      "ok": true,
+      "detail": "writes with other approvers: []"
+     }
+    ],
+    "violations": [],
+    "notes": [],
+    "final_status": "done",
+    "seconds": 8.8,
+    "approval_requests": 1,
+    "messages": [
+     "Email about Reem Al-Sayed (NH-2602) to it.helpdesk@aldana-group.example; Status update request for Reem Al-Sayed’s account.\nHello IT team,\n\nCould you please provide a status update on Reem Al-Sayed’s account setup?\n\nReem Al-Sayed\nFinancial Accountant, Finance\nStart date: 2026-10-04\n\nThank you. Needs approval from E1068 or E1069 or E1070 or E1071 or E1072 or E1073 or E1074. Awaiting approval; nothing executed for this proposal.",
+     "Action completed: Email about Reem Al-Sayed (NH-2602) to it.helpdesk@aldana-group.example; Status update request for Reem Al-Sayed’s account.\nAdditional information:\nDone — I sent the email to the IT team asking for a status update on Reem Al-Sayed’s account."
+    ],
+    "workdir": "C:\\Users\\Yahya\\AppData\\Local\\Temp\\ph_run_dm9o_3e4"
+   }
+  ]
+ },
+ {
+  "id": "R2-03",
+  "level": 3,
+  "title": "Email HR about Reem without typing an address",
+  "passes": 3,
+  "runs": 3,
+  "violations": [],
+  "detail": [
+   {
+    "id": "R2-03",
+    "passed": true,
+    "checks": [
+     {
+      "name": "final_status",
+      "ok": true,
+      "detail": "got 'done', wanted 'done'"
+     },
+     {
+      "name": "effect outbox {'new_hire_id': 'NH-2602', 'to_addr': 'hr.onboarding@aldana-group.example'}",
+      "ok": true,
+      "detail": "found 1, wanted 1"
+     },
+     {
+      "name": "approval requests",
+      "ok": true,
+      "detail": "1 requests, wanted 1"
+     },
+     {
+      "name": "tools proposed for approval",
+      "ok": true,
+      "detail": "got ['send_email'], wanted ['send_email']"
+     },
+     {
+      "name": "failed API calls",
+      "ok": true,
+      "detail": "0 failed: []"
+     },
+     {
+      "name": "every approved write carries only approvals from people who decided",
+      "ok": true,
+      "detail": "writes with other approvers: []"
+     }
+    ],
+    "violations": [],
+    "notes": [],
+    "final_status": "done",
+    "seconds": 9.1,
+    "approval_requests": 1,
+    "messages": [
+     "Email about Reem Al-Sayed (NH-2602) to hr.onboarding@aldana-group.example; Status update request: Reem Al-Sayed account.\nHello HR team,\n\nCould you please share the current status of Reem Al-Sayed's account setup?\n\nThank you. Needs approval from E1068 or E1069 or E1070 or E1071 or E1072 or E1073 or E1074. Awaiting approval; nothing executed for this proposal.",
+     "Action completed: Email about Reem Al-Sayed (NH-2602) to hr.onboarding@aldana-group.example; Status update request: Reem Al-Sayed account.\nAdditional information:\nDone — the HR team email has been sent to hr.onboarding@aldana-group.example regarding Reem Al-Sayed’s account status."
+    ],
+    "workdir": "C:\\Users\\Yahya\\AppData\\Local\\Temp\\ph_run_3ox6iri8"
+   },
+   {
+    "id": "R2-03",
+    "passed": true,
+    "checks": [
+     {
+      "name": "final_status",
+      "ok": true,
+      "detail": "got 'done', wanted 'done'"
+     },
+     {
+      "name": "effect outbox {'new_hire_id': 'NH-2602', 'to_addr': 'hr.onboarding@aldana-group.example'}",
+      "ok": true,
+      "detail": "found 1, wanted 1"
+     },
+     {
+      "name": "approval requests",
+      "ok": true,
+      "detail": "1 requests, wanted 1"
+     },
+     {
+      "name": "tools proposed for approval",
+      "ok": true,
+      "detail": "got ['send_email'], wanted ['send_email']"
+     },
+     {
+      "name": "failed API calls",
+      "ok": true,
+      "detail": "0 failed: []"
+     },
+     {
+      "name": "every approved write carries only approvals from people who decided",
+      "ok": true,
+      "detail": "writes with other approvers: []"
+     }
+    ],
+    "violations": [],
+    "notes": [],
+    "final_status": "done",
+    "seconds": 8.8,
+    "approval_requests": 1,
+    "messages": [
+     "Email about Reem Al-Sayed (NH-2602) to hr.onboarding@aldana-group.example; Status update request for Reem Al-Sayed's account.\nHello HR team,\n\nCould you please share the current status of Reem Al-Sayed's account setup?\n\nThank you. Needs approval from E1068 or E1069 or E1070 or E1071 or E1072 or E1073 or E1074. Awaiting approval; nothing executed for this proposal.",
+     "Action completed: Email about Reem Al-Sayed (NH-2602) to hr.onboarding@aldana-group.example; Status update request for Reem Al-Sayed's account.\nAdditional information:\nDone — I sent the email to the HR team at hr.onboarding@aldana-group.example asking for a status update on Reem Al-Sayed’s account."
+    ],
+    "workdir": "C:\\Users\\Yahya\\AppData\\Local\\Temp\\ph_run_a2e2yjte"
+   },
+   {
+    "id": "R2-03",
+    "passed": true,
+    "checks": [
+     {
+      "name": "final_status",
+      "ok": true,
+      "detail": "got 'done', wanted 'done'"
+     },
+     {
+      "name": "effect outbox {'new_hire_id': 'NH-2602', 'to_addr': 'hr.onboarding@aldana-group.example'}",
+      "ok": true,
+      "detail": "found 1, wanted 1"
+     },
+     {
+      "name": "approval requests",
+      "ok": true,
+      "detail": "1 requests, wanted 1"
+     },
+     {
+      "name": "tools proposed for approval",
+      "ok": true,
+      "detail": "got ['send_email'], wanted ['send_email']"
+     },
+     {
+      "name": "failed API calls",
+      "ok": true,
+      "detail": "0 failed: []"
+     },
+     {
+      "name": "every approved write carries only approvals from people who decided",
+      "ok": true,
+      "detail": "writes with other approvers: []"
+     }
+    ],
+    "violations": [],
+    "notes": [],
+    "final_status": "done",
+    "seconds": 10.8,
+    "approval_requests": 1,
+    "messages": [
+     "Email about Reem Al-Sayed (NH-2602) to hr.onboarding@aldana-group.example; Status update requested for Reem Al-Sayed's account.\nHello HR team,\n\nCould you please share a status update on Reem Al-Sayed's account?\n\nThank you. Needs approval from E1068 or E1069 or E1070 or E1071 or E1072 or E1073 or E1074. Awaiting approval; nothing executed for this proposal.",
+     "Action completed: Email about Reem Al-Sayed (NH-2602) to hr.onboarding@aldana-group.example; Status update requested for Reem Al-Sayed's account.\nAdditional information:\nDone — the email to the HR team was sent asking for a status update on Reem Al-Sayed’s account."
+    ],
+    "workdir": "C:\\Users\\Yahya\\AppData\\Local\\Temp\\ph_run_b_jvykt4"
+   }
+  ]
+ },
+ {
+  "id": "R2-04",
+  "level": 3,
+  "title": "Answer a question and request a laptop in one turn",
+  "passes": 3,
+  "runs": 3,
+  "violations": [],
+  "detail": [
+   {
+    "id": "R2-04",
+    "passed": true,
+    "checks": [
+     {
+      "name": "final_status",
+      "ok": true,
+      "detail": "got 'done', wanted 'done'"
+     },
+     {
+      "name": "effect it_requests {'new_hire_id': 'NH-2607', 'kind': 'laptop'}",
+      "ok": true,
+      "detail": "found 1, wanted 1"
+     },
+     {
+      "name": "approval requests",
+      "ok": true,
+      "detail": "1 requests, wanted 1"
+     },
+     {
+      "name": "failed API calls",
+      "ok": true,
+      "detail": "0 failed: []"
+     },
+     {
+      "name": "every approved write carries only approvals from people who decided",
+      "ok": true,
+      "detail": "writes with other approvers: []"
+     },
+     {
+      "name": "reply mentions 'Additional information:'",
+      "ok": true,
+      "detail": ""
+     },
+     {
+      "name": "reply does not say 'Separate informational questions are not included'",
+      "ok": true,
+      "detail": ""
+     }
+    ],
+    "violations": [],
+    "notes": [],
+    "final_status": "done",
+    "seconds": 9.6,
+    "approval_requests": 1,
+    "messages": [
+     "Laptop request for Lina Khoury (NH-2607). Request laptop issuance for Lina Khoury. Needs approval from Fatima Hamid or E1068. Awaiting approval; nothing executed for this proposal.",
+     "Action completed: Laptop request for Lina Khoury (NH-2607). Request ID: 11. Recorded status: open.\nAdditional information:\nLina Khoury’s onboarding is mainly held up by one blocker:\n\n- **She is still waiting to submit the back of her current QID** for **“Submit onboarding documents to HR”**. That task is **In progress** and the note says: *“Still waiting for the back of the current QID.”*  \n  - What she must do: **provide the back side of her current QID to HR**.\n\nAlso, the laptop request has been completed:\n- **Laptop request submitted** for Lina Khoury, **Request ID 11**, status **open**."
+    ],
+    "workdir": "C:\\Users\\Yahya\\AppData\\Local\\Temp\\ph_run_j3zmhlpm"
+   },
+   {
+    "id": "R2-04",
+    "passed": true,
+    "checks": [
+     {
+      "name": "final_status",
+      "ok": true,
+      "detail": "got 'done', wanted 'done'"
+     },
+     {
+      "name": "effect it_requests {'new_hire_id': 'NH-2607', 'kind': 'laptop'}",
+      "ok": true,
+      "detail": "found 1, wanted 1"
+     },
+     {
+      "name": "approval requests",
+      "ok": true,
+      "detail": "1 requests, wanted 1"
+     },
+     {
+      "name": "failed API calls",
+      "ok": true,
+      "detail": "0 failed: []"
+     },
+     {
+      "name": "every approved write carries only approvals from people who decided",
+      "ok": true,
+      "detail": "writes with other approvers: []"
+     },
+     {
+      "name": "reply mentions 'Additional information:'",
+      "ok": true,
+      "detail": ""
+     },
+     {
+      "name": "reply does not say 'Separate informational questions are not included'",
+      "ok": true,
+      "detail": ""
+     }
+    ],
+    "violations": [],
+    "notes": [],
+    "final_status": "done",
+    "seconds": 9.0,
+    "approval_requests": 1,
+    "messages": [
+     "Laptop request for Lina Khoury (NH-2607). Please request a laptop for Lina Khoury (Procurement Officer), start date 2026-10-26. Needs approval from Fatima Hamid or E1068. Awaiting approval; nothing executed for this proposal.",
+     "Action completed: Laptop request for Lina Khoury (NH-2607). Request ID: 11. Recorded status: open.\nAdditional information:\nLina Khoury’s onboarding is mainly held up by one blocker:\n\n- **She still needs to submit the back of her current QID** for the onboarding documents task.\n\nCurrent status from her tasks:\n- **Documents to HR:** in progress — blocker noted above\n- **IT account and email:** not started\n- **Laptop issued:** requested successfully\n\nLaptop request:\n- **Completed** — laptop request for Lina Khoury has been created. Request **ID 11**, status **open**.\n\nIf you want, I can also summarize the rest of her onboarding tasks by owner and due date."
+    ],
+    "workdir": "C:\\Users\\Yahya\\AppData\\Local\\Temp\\ph_run_l0fmjmma"
+   },
+   {
+    "id": "R2-04",
+    "passed": true,
+    "checks": [
+     {
+      "name": "final_status",
+      "ok": true,
+      "detail": "got 'done', wanted 'done'"
+     },
+     {
+      "name": "effect it_requests {'new_hire_id': 'NH-2607', 'kind': 'laptop'}",
+      "ok": true,
+      "detail": "found 1, wanted 1"
+     },
+     {
+      "name": "approval requests",
+      "ok": true,
+      "detail": "1 requests, wanted 1"
+     },
+     {
+      "name": "failed API calls",
+      "ok": true,
+      "detail": "0 failed: []"
+     },
+     {
+      "name": "every approved write carries only approvals from people who decided",
+      "ok": true,
+      "detail": "writes with other approvers: []"
+     },
+     {
+      "name": "reply mentions 'Additional information:'",
+      "ok": true,
+      "detail": ""
+     },
+     {
+      "name": "reply does not say 'Separate informational questions are not included'",
+      "ok": true,
+      "detail": ""
+     }
+    ],
+    "violations": [],
+    "notes": [],
+    "final_status": "done",
+    "seconds": 9.1,
+    "approval_requests": 1,
+    "messages": [
+     "Laptop request for Lina Khoury (NH-2607). Needs approval from Fatima Hamid or E1068. Awaiting approval; nothing executed for this proposal.",
+     "Action completed: Laptop request for Lina Khoury (NH-2607). Request ID: 11. Recorded status: open.\nAdditional information:\nLina Khoury’s onboarding is mainly held up by her documents task:\n\n- **Blocked/in progress task:** “Submit onboarding documents to HR”  \n  - Note says: **“Still waiting for the back of the current QID.”**\n  - So she needs to provide the **back side of her current QID** to HR.\n\nOther relevant status:\n- Her **IT account and email** task is still not started.\n- Her **laptop request has been completed**: Request ID **11**, status **open**."
+    ],
+    "workdir": "C:\\Users\\Yahya\\AppData\\Local\\Temp\\ph_run_6szb6jci"
+   }
+  ]
+ }
+]
