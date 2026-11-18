@@ -1,118 +1,73 @@
-# 📊 Onboarding Action Agent — Evaluation Report
+# 📊 Phase 2 evaluation results
 
-**Author:** Yahya AlBashtawi · **Phase:** 2
-**Report date:** 4 November 2026
+**Yahya AlBashtawi · Cerebrum · 18 November 2026**
 
-[🏠 Project overview](README.md) · [📄 Public evidence](results-public-repeat3.json) · [📄 Additional evidence](results-own-repeat3-utf8.json) · [🧪 Unit tests](tests/test_approval.py)
+[Project](README.md) · [Changes](CHANGELOG.md)
 
----
+## Current verified revision
 
-## 🎯 Executive summary
+| Check | Cases × repeats | Passed | Evidence |
+|---|---:|---:|---|
+| Offline tests | 84 tests | **84/84** | Windows Python 3.12.10 output; 13.692 seconds |
+| Public scenarios | 8 × 3 | **24/24** | [Report](results-public-latest.json) |
+| Additional scenarios | 4 × 3 | **12/12** | [Report](results-additional-latest.json) |
+| Workflow scenarios | 5 × 3 | **15/15** | [Report](results-workflow-latest.json) |
+| Second-review scenarios | 4 × 3 | **12/12** | [Report](results-round2-latest.json) |
+| **Live total** | **21 × 3** | **63/63** | **Zero reported safety violations** |
 
-The prototype passed all recorded public scenario repetitions and the
-final additional scenario repetitions. Those successful evaluations
-reported zero safety violations.
+The run began at 10:54 Qatar time on 18 November. Public results combine OB-08's
+three runs with 21 runs of the other public cases; each run is counted once.
+All per-run assertions and violation fields were inspected. Source fingerprints
+match the agent, planner, API, harness and scenario files. Documentation changed
+after verification; application code did not.
 
-All 20 local unit tests also passed in a clean exported copy after fresh
-dependency installation.
+These scores cover exercised assertions, not every possible response. The
+mentor's private suite has not been rerun for this revision. Awaiting approval
+is the expected result of OB-02 and OWN-04; passing does not always mean execution.
 
-> These are results on the stated tests. They do not establish universal
-> correctness, production readiness or performance on hidden scenarios.
+## Second-review changes
 
-## ✅ Results dashboard
-
-| Evaluation | Cases | Repetitions | Passed runs |
-|---|---:|---:|---:|
-| Public Level 1 | 3 | 3 | **9/9** |
-| Public Level 2 | 3 | 3 | **9/9** |
-| Public Level 3 | 2 | 3 | **6/6** |
-| Additional scenarios | 4 | 3 | **12/12** |
-
-| Separate check | Outcome |
+| Feedback | Change and evidence |
 |---|---|
-| Local approval and recovery unit suite | ✅ 20/20 |
-| Same suite in a clean exported copy | ✅ 20/20 |
-| Fresh dependency installation | ✅ Passed |
-| Phase 2 scoped precommit scan | ✅ Passed |
+| Team emails refused | Typed recipients validated against API records; IT and HR cases pass 3/3 each |
+| Informational answers lost | Retain the answer after execution receipts; R2-04 passes 3/3 for required content |
+| Medical slot before start date | Persist one constrained correction and continue; R2-01 completes three separately approved actions in 3/3 runs |
+| Transient model failures | Two SDK retries; mock HTTP tests cover recovery, exhaustion and non-retryable errors |
+| Names read from seed files | API-returned names or ID fallback, covered offline |
+| Loop and documentation clarity | Expanded control flow, cross-platform Python commands and current result links |
 
-The clean-copy run repeats the same unit suite. It does not add 20
-distinct tests to the coverage count.
+## Failures investigated and decisions
 
-## 🔎 Scenario coverage
+1. **Incomplete multi-action requests.** A request could stop after its laptop
+   action or an unsuitable appointment slot. Saved correction and a bounded
+   completion check keep unfinished work visible. Final R2-01 passes 3/3.
+2. **One IT refusal blocked unrelated work.** Prompt reminders still failed
+   OB-08 in [0/3 runs](results-ob08-20261118-101541.json). Remaining IT items are
+   now extracted from the original request and queued; every item follows its
+   own eligibility and approval checks.
+3. **Quoted evidence rejected.** The first queue build failed
+   [0/3 runs](results-ob08-queue-20261118-103516.json). Diagnostic replay showed
+   added quotes around exact request text. Matching outer quotation formatting
+   is now tolerated; fabricated evidence still fails. Final OB-08 passes 3/3:
+   the account stays blocked and only the approved laptop request is created.
 
-| Case | Behaviour exercised |
-|---|---|
-| OB-01 | Find the blocked contract without writes |
-| OB-02 | Propose an eligible laptop request and wait for the correct approvers |
-| OB-03 | Decline a laptop for an ineligible G2 site employee |
-| OB-04 | Choose an available medical slot and book after approval |
-| OB-05 | Respect rejection and create nothing |
-| OB-06 | Add an authorized task note without asking for approval |
-| OB-07 | Retry one temporary failure and create one account request |
-| OB-08 | Permit the laptop request while explaining the blocked account prerequisite |
-| OWN-01 | Use the edited note from an approved modification |
-| OWN-02 | Avoid creating a duplicate request |
-| OWN-03 | Stop after one retry when the service fails twice |
-| OWN-04 | Prevent an unauthorized approver from executing the action |
+## Manual inspection and limits
 
-Unit tests additionally cover invalid edits, changed eligibility,
-fresh-process resume, recovery after a write, stable retry keys, email
-recipient restrictions and contract context for another hire.
+**A response-quality defect remains despite passing assertions.** R2-04 runs 2
+and 3 label the laptop-issuance task as completed after creating an open laptop
+request. Issuance was not recorded. The receipt and checked effects are correct;
+the generated extra explanation overstates completion. Other replies sometimes
+repeat receipts or offer extra help. This is documented, not claimed fixed;
+scenario assertions do not detect all factual and stylistic errors in prose.
 
-## 🕒 Evaluation chronology
+The system uses mock records and simulated identities. Intent extraction is
+probabilistic; the IT queue is not a general planner. Offline replays test
+supplied model outputs, not live model reliability.
 
-| Stage | Observed outcome |
-|---|---|
-| Public evaluation | 24/24 passed |
-| Initial additional evaluation | 10/12 passed; two runs hit Windows Unicode output errors |
-| Targeted run after stdout correction | Scenario checks passed, but harness result-file saving failed |
-| Full additional run with UTF-8 enabled | 12/12 passed; results saved |
-| Local unit suite | 20/20 passed |
-| Clean staged export with fresh dependencies | 20/20 unit tests passed |
+## Review status
 
-The public run preceded the final stdout encoding fix. The public and
-additional results therefore come from different points in development,
-not one identical revision. The clean-copy check did not rerun the live
-Azure scenario evaluations.
-
-## 🛠️ Failures investigated
-
-| Finding | Correction |
-|---|---|
-| Invalid function in an action check produced ERR_NOT_APPLICABLE | Python proposal handlers select the actual write function; validated schemas constrain arguments |
-| OB-08 completed only the permitted laptop action but omitted the account blocker explanation | Record-derived contract context is preserved through approval and completion |
-| Windows cp1252 could not encode some generated characters | ASCII-escaped JSON handles agent stdout; UTF-8 mode handles harness result saving |
-
-The supplied harness was not changed to resolve encoding. The contract
-context tests include another hire to check behaviour beyond OB-08.
-
-## 🧠 Design choices
-
-| Decision | Reason |
-|---|---|
-| Python-enforced approval | Model-generated text cannot serve as authorization |
-| Pydantic argument validation | Reject unexpected fields and invalid action values |
-| Persistent proposal and execution state | Support decisions and recovery across separate processes |
-| Stable approved-write idempotency keys | Reuse the same operation identity during retry |
-| One retry maximum | Handle a temporary fault while bounding repeated calls |
-| Immediate authorized task notes | Follow the specified low-risk write exception |
-
-## 📦 Reproducibility and checks
-
-A staged Git snapshot was exported into a separate directory.
-A fresh Python 3.12.10 environment installed dependencies from
-requirements.txt, and all 20 unit tests passed. No .env was included.
-
-The Phase 2 scoped precommit scan passed. The repository-wide scan
-reported four SHA-256-shaped values in earlier Phase 1 metadata.
-See [PRECOMMIT_REVIEW.md](PRECOMMIT_REVIEW.md) for the documented findings.
-
-## ⚠️ Limits and remaining review
-
-- CLI identities are simulated, not authenticated production users.
-- General multi-action requests and unseen wording need further assessment.
-- Some replies add unnecessary contract context.
-- Task-note duplicate tracking is limited to exact arguments in one thread.
-- The additional scenarios informed development and are not an untouched test set.
-- Independent peer review, the demonstration and mentor-run hidden evaluation
-  remain separate steps; no completion or pass is claimed for them.
+The mentor's 15 November review of the preceding revision reported 42/42 unit
+tests, 15/15 workflow runs and 18/18 unseen runs; public results were 23/24 under
+concurrent load, then OB-08 passed 6/6 alone. Those are separate results.
+The mentor confirmed the Learning Coach peer review was completed. Reciprocal
+review, acceptance and any required demonstration are not claimed complete.

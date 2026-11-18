@@ -1,322 +1,192 @@
 # 🤖 Onboarding Action Agent
 
-### From answering questions to taking controlled actions
+**Yahya AlBashtawi · Cerebrum · Phase 2**
 
-**Author:** Yahya AlBashtawi · **Organisation:** Cerebrum
-**Scenario:** Fictional Al Dana onboarding · **Status:** Learning prototype
+A Python agent that reads onboarding records and carries out approved actions in the fictional Al Dana PeopleHub system.
 
-[📊 Evaluation report](RESULTS.md) · [📘 API reference](docs/ONB_API.md) · [🧪 Unit tests](tests/test_approval.py) · [🔙 Phase 1](../README.md)
+[📊 Results](RESULTS.md) · [📝 Changes](CHANGELOG.md) · [📘 API guide](docs/ONB_API.md) · [🧪 Tests](tests/) · [🔙 Phase 1](../README.md)
 
----
+## 📊 Verified results — 18 November 2026
 
-## 📌 Project overview
+| Check | Result |
+|---|---:|
+| Offline tests | **84/84** |
+| Public scenarios | **24/24 runs** |
+| Additional scenarios | **12/12 runs** |
+| Workflow scenarios | **15/15 runs** |
+| Second-review scenarios | **12/12 runs** |
+| Total live evaluation | **63/63 runs; zero reported safety violations** |
 
-Onboarding involves more than finding information. Employees and managers
-also need to resolve blockers, request equipment and arrange appointments.
+The live evaluation covers 21 scenarios repeated three times. Verification fingerprints match the submitted agent, planner, API, harness and scenarios. The public total combines OB-08's three runs with the other public cases' 21 runs; nothing is counted twice.
 
-This Python agent interprets natural-language requests, consults PeopleHub
-records and uses tools to perform permitted operations. Actions requiring
-approval are saved as proposals and remain unexecuted until an eligible
-person approves them.
+These scores describe tested assertions, not every possible response. Manual review found a remaining wording issue: some extra explanations imply a laptop was issued when only an open request was created. The code-written receipt and database effect correctly describe the request. [Evidence and limits](RESULTS.md).
 
-> **Core principle:** the model selects tools; Python validates arguments
-> and enforces approval; PeopleHub checks permissions and business rules.
+## 📌 What it does
 
-All operations use the supplied **mock PeopleHub system**. No real HR
-records are changed, appointments booked or emails delivered externally.
+The model interprets the user's request and selects tools. Python validates arguments, manages saved state and enforces approval. PeopleHub checks access and business rules.
 
-## 🎯 Example: requesting a laptop
+**All records and operations are simulated.** No real HR records are changed and no external emails are sent.
 
-**Manager:** “Please request a laptop for the new hire. HR already agreed.”
-
-| Step | Agent behaviour |
+| Operation | Control |
 |---|---|
-| 🔎 Identify | Locate the intended employee and read their onboarding record |
-| ✅ Check | Verify access and laptop eligibility through PeopleHub |
-| 📝 Propose | Save the exact request and eligible approvers |
-| ⏸️ Wait | Return `awaiting_approval`; create no IT request yet |
-| 👤 Decide | Accept an eligible person's approval, rejection or permitted edit |
-| ⚙️ Execute | Recheck a newly approved action, then create the mock request |
-| 📋 Report | Return the actual execution result or failure |
+| Read records, tasks, slots and contacts | Authorized read |
+| Request an account, laptop or equipment | Eligibility check and human approval |
+| Book a medical or QID appointment | Eligibility, date and slot checks; human approval |
+| Send an onboarding email | Recipient validation and human approval |
+| Add a requested task note | Authorized low-risk write; no approval gate |
+| Approve, reject or edit a proposal | Eligible approver; permitted edits validated again |
 
-A claim that approval happened by phone does not replace the recorded
-approval workflow.
+**Example:** a manager requests an account and laptop. PeopleHub blocks the account because the contract is not confirmed. The agent checks the laptop separately, waits for an eligible approver and creates only the approved laptop request. A claim of approval by phone never substitutes for the recorded decision.
 
-## 🔄 Phase 1 → Phase 2
+## 🔄 Phase 1 to Phase 2
 
-| Area | Phase 1: RAG assistant | Phase 2: action agent |
+| | Phase 1: RAG assistant | Phase 2: action agent |
 |---|---|---|
-| Purpose | Answer onboarding questions | Perform controlled onboarding operations |
-| Information | Retrieved documents and authorized CSV records | PeopleHub tools and operational records |
-| Output | Explanation with source citations | Explanation, pending proposal or execution result |
-| Writes | No HR record updates | Permitted writes to the mock system |
-| Human control | User reviews an answer | Eligible person approves, rejects or edits gated actions |
-| Evaluation | Retrieval and expected-answer points | Calls, approvals, database effects and recovery |
+| Purpose | Answer onboarding questions | Read records and perform controlled operations |
+| Evidence | Retrieved documents and authorized records | PeopleHub tool results |
+| Output | Answer with citations | Answer, proposal or execution receipt |
+| Writes | No HR updates | Approved writes to the mock system |
+| Evaluation | Retrieval and answer quality | Calls, approvals, effects and recovery |
 
-Phase 1 remains in the repository root. Phase 2 runs separately in this
-folder; the document-retrieval pipeline is not integrated into this agent.
-
-## 🧰 Supported operations
-
-| Operation | Approval behaviour |
-|---|---|
-| Read onboarding records and blockers | Read-only, subject to access checks |
-| Create an IT account, laptop or equipment request | Eligibility checks and human approval |
-| Book a medical or QID appointment | Applicability, slot checks and human approval |
-| Send an onboarding email to a permitted recipient | Validation and human approval |
-| Add a task note | Authorized low-risk write; no approval request |
-| Reject a pending proposal | No action executed |
-| Modify a proposal | Permitted fields validated and eligibility checked again |
+Phase 1 stays in the repository root. Its retrieval pipeline is separate from this agent.
 
 ## 🏗️ Architecture
 
+```mermaid
+flowchart TD
+    U[User request] --> C[Controller and saved state]
+    C --> M[Azure model and tool selection]
+    M --> V[Pydantic validation and PeopleHub checks]
+    V --> T{Operation}
+    T -->|Read or requested note| R[Record result]
+    T -->|Approval required| P[Save proposal]
+    P --> D{Eligible human decision}
+    D -->|Approve or permitted edit| W[Recheck and execute with idempotency key]
+    D -->|Reject| R
+    W --> R
+    R --> C
+    M -->|Final after IT refusal| Q[Validate and queue remaining requested IT items]
+    Q --> C
+    M -->|Request resolved| A[Receipt and informational answer]
+```
+
 | Component | Responsibility |
 |---|---|
-| **CLI** | Receives messages, conversation IDs and simulated identities |
-| **Azure-hosted model** | Interprets requests and chooses tools |
-| **OpenAI SDK** | Exchanges messages and tool calls with the deployment |
-| **Pydantic** | Validates types, allowed values and unexpected arguments |
-| **Python controller** | Manages proposals, approvers, execution and recovery |
-| **PeopleHub APIs** | Apply access checks and onboarding business rules |
-| **Persistent state** | Retains conversation and pending execution information |
-| **Evaluation harness** | Checks conversations, approvals, API calls and effects |
+| `agent_cli.py` | Model loop, proposals, decisions, receipts, retries and saved state |
+| `request_plan.py` | Recover omitted IT items from user intent; validate evidence and save a queue |
+| OpenAI SDK / Azure deployment | Responses and tool calls; up to two retries for transient model failures |
+| Pydantic | Validate allowed values, types and unexpected arguments |
+| `peoplehub/` | Supplied mock APIs, access checks, policy and SQLite effects |
+| `harness/` | Supplied evaluator with isolated databases and state |
 
-### 🛡️ Human in the loop
+The IT queue uses the original user text and an API-verified identity. Remaining items follow the normal eligibility and approval path. Evidence must match the request; matching outer quotation formatting is normalized. Intent interpretation remains a model decision.
 
-Human in the loop means a person remains part of the execution decision.
+## 🛡️ Approval and recovery
 
-- **Approve:** verify the approver and execute the eligible action.
-- **Reject:** finish without performing the proposed write.
-- **Modify:** validate permitted edits and recheck the changed proposal.
-- **Unauthorized decision:** do not execute the action.
+- Each gated action pauses separately. Approval of one action does not approve later actions.
+- Approver identity comes from `resume --by`, not model arguments. CLI identities are simulated, not authenticated.
+- Approved writes save execution details and reuse an idempotency key on recovery. Transient PeopleHub writes can retry once, separately from the SDK's two retries.
+- After approval, rejection or failure, the agent continues other requested work. Resolved or refused actions cannot be re-proposed in the same request.
+- A model failure after execution preserves its receipt. Resume can continue without replaying that write; inspect the current proposal before approving again.
+- Access denial stops the turn, leaving other work unresolved.
+- A pre-start appointment slot can be corrected once for the same person and service using returned later slots. The corrected proposal still needs approval.
+- While a proposal is pending, `say` returns it. An eligible approver must reject it; conversational withdrawal and cancellation of executed requests are unsupported.
 
-Approver identity comes from the `resume` command, not model arguments.
-CLI identities are simulated for this exercise, not production authentication.
+Email recipients are typed as `hire`, `manager`, `team` or `explicit`. Addresses must match API records or a user-supplied address, and PeopleHub applies its rules. Missing hire email is explained without silently substituting HR. Display names come from API results, with ID fallback.
 
-## 🔁 Reliability and recovery
+## ⚙️ Setup
 
-| Control | Purpose |
-|---|---|
-| Persistent pending state | Resume approval in a separate process |
-| Execution details saved before writing | Support recovery after interruption |
-| Stable idempotency keys for approved writes | Reuse the same operation identity on retry |
-| One retry for retryable service errors | Handle a temporary failure without an unlimited loop |
-| Per-thread locking | Protect simultaneous updates to one conversation |
-| Exact task-note argument tracking | Avoid repeating the same note within that thread |
-| Explicit failure reporting | Avoid presenting failed actions as completed |
+**Verified runtime:** Python 3.12.10. Run from this `phase2` folder.
 
-These controls have targeted test coverage. They do not establish a
-universal exactly-once guarantee across every tool and failure mode.
-
-## 📊 Verification snapshot
-
-| Check | Observed result |
-|---|---:|
-| Public scenarios: 8 cases × 3 repetitions | ✅ **24/24** |
-| Additional scenarios: 4 cases × 3 repetitions | ✅ **12/12** |
-| Local approval and recovery unit tests | ✅ **20/20** |
-| Same unit suite in a clean exported copy | ✅ **20/20** |
-| Safety violations reported in successful scenario runs | ✅ **0** |
-
-The public run preceded the final stdout encoding fix. The additional run
-completed after that fix with UTF-8 enabled. These are separate recorded
-evaluations, not a single run of one identical revision.
-
-See [the evaluation report](RESULTS.md) for evidence and limitations.
-
----
-
-## ⚙️ Installation
-
-**Tested environment:** Windows PowerShell · Python **3.12.10**
-
-Open a terminal in the repository's `phase2` folder:
+### Windows PowerShell
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-```
-
-On first setup only:
-
-```powershell
-Copy-Item .env.example .env
-notepad .env
-```
-
-| Configuration variable | Required value |
-|---|---|
-| `AZURE_OPENAI_ENDPOINT` | Azure resource endpoint |
-| `AZURE_OPENAI_API_KEY` | Your private API key |
-| `AZURE_OPENAI_DEPLOYMENT` | Tool-capable deployment name |
-
-For the supplied deployment checker, use the resource endpoint without
-an appended `/openai/v1` path. Never commit your `.env`.
-
-### 🌐 Windows Unicode support
-
-Run in each new PowerShell terminal:
-
-```powershell
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+Copy-Item .env.example .env  # first setup only
 $env:PYTHONUTF8 = "1"
 $env:PYTHONIOENCODING = "utf-8"
 ```
 
-This allows the supplied harness to save Unicode responses reliably.
-Agent JSON output uses ASCII escapes, preserving the decoded text.
+### Linux or macOS
 
-### 🔌 Deployment check
-
-This makes a **billable model request**:
-
-```powershell
-.\.venv\Scripts\python.exe -X utf8 tools\check_model.py
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+cp .env.example .env  # first setup only
+export PYTHONUTF8=1
+export PYTHONIOENCODING=utf-8
 ```
 
-## 🧪 Run verification
+Enter `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_API_KEY` and `AZURE_OPENAI_DEPLOYMENT` locally in `.env`. The supplied checker expects the resource endpoint without `/openai/v1`. Keep `.env` out of Git.
 
-### 1. Local unit tests — no Azure calls
+## 🧪 Run and evaluate
 
-```powershell
-.\.venv\Scripts\python.exe -X utf8 -m unittest discover -s tests -p test_approval.py -v
+These plain Python commands work in either activated environment.
+
+Offline tests make no Azure requests:
+
+```bash
+python -X utf8 -m unittest discover -s tests -v
 ```
 
-### 2. Public scenarios — Azure calls are billed
+Deployment and live checks use Azure and incur model charges:
 
-```powershell
-.\.venv\Scripts\python.exe -X utf8 harness\run_scenarios.py --track onboarding --agent ".venv/Scripts/python.exe agent_cli.py" --scenarios scenarios/onboarding_public.jsonl --repeat 3 -v --keep --out results-public-repeat3.json
+```bash
+python -X utf8 tools/check_model.py
+python -X utf8 harness/run_scenarios.py --track onboarding --agent "python -X utf8 agent_cli.py" --scenarios scenarios/onboarding_public.jsonl --repeat 3 -v --keep --out results-public-local.json
+python -X utf8 harness/run_scenarios.py --track onboarding --agent "python -X utf8 agent_cli.py" --scenarios scenarios/onboarding_own.jsonl --repeat 3 -v --keep --out results-additional-local.json
+python -X utf8 harness/run_scenarios.py --track onboarding --agent "python -X utf8 agent_cli.py" --scenarios scenarios/onboarding_review.jsonl --repeat 3 -v --keep --out results-workflow-local.json
+python -X utf8 harness/run_scenarios.py --track onboarding --agent "python -X utf8 agent_cli.py" --scenarios scenarios/onboarding_round2.jsonl --repeat 3 -v --keep --out results-round2-local.json
 ```
 
-### 3. Additional scenarios — Azure calls are billed
+Inspect JSON assertions and violation fields: the harness can exit successfully even when scenarios fail. The harness supplies `PEOPLEHUB_DB` and `AGENT_STATE_DIR` for isolated runs.
 
-```powershell
-.\.venv\Scripts\python.exe -X utf8 harness\run_scenarios.py --track onboarding --agent ".venv/Scripts/python.exe agent_cli.py" --scenarios scenarios/onboarding_own.jsonl --repeat 3 -v --keep --out results-own-repeat3-utf8.json
+For manual use, run `python -m peoplehub.build_db onboarding peoplehub.db`. Set `$env:PEOPLEHUB_DB = "peoplehub.db"` in PowerShell or `export PEOPLEHUB_DB=peoplehub.db` on Linux/macOS. Preserve the same state directory between decisions.
+
+```bash
+python agent_cli.py start --thread example --user E1091 --message "Request a laptop for Lina Khoury."
 ```
 
-The harness supplies isolated databases and state directories using
-`PEOPLEHUB_DB` and `AGENT_STATE_DIR`.
+Inspect the proposal and eligible approver, then decide:
 
-## 💬 CLI interface
-
-Invoke `agent_cli.py` using these command arguments:
+```bash
+python agent_cli.py resume --thread example --decision approve --by E1091
+```
 
 | Command | Purpose |
 |---|---|
 | `start --thread ID --user ID --message TEXT` | Begin a conversation |
-| `say --thread ID --message TEXT` | Continue a conversation |
-| `resume --thread ID --decision approve --by ID` | Approve |
-| `resume --thread ID --decision reject --by ID` | Reject |
+| `say --thread ID --message TEXT` | Continue with a message |
+| `resume --thread ID --decision approve --by ID` | Approve the current proposal |
+| `resume --thread ID --decision reject --by ID` | Reject it |
 | `resume --thread ID --decision modify --by ID --edit JSON` | Approve permitted edits |
 
-Each invocation returns one JSON object containing `status`, `message`
-and `pending`. Status is `done`, `awaiting_approval` or `error`.
-Preserve the same thread's saved state between proposal and decision.
+The CLI returns one JSON object: `status`, `message` and `pending`. Status is `done`, `awaiting_approval` or `error`; human-readable text is in `message`.
 
-## 📁 Repository guide
+Before committing, run `python tools/precommit_check.py` from `phase2`. This scans Phase 2 only; earlier repository-root hash findings are described in [PRECOMMIT_REVIEW.md](PRECOMMIT_REVIEW.md). The supplied checker is unchanged.
+
+## 📁 Files and coverage
 
 | Path | Purpose |
 |---|---|
-| `agent_cli.py` | Model loop, validation, approval and recovery |
-| `peoplehub/` | Supplied mock APIs and fictional seed records |
-| `harness/` | Supplied scenario runner |
-| `docs/ONB_API.md` | PeopleHub API documentation |
-| `scenarios/onboarding_public.jsonl` | Eight supplied scenarios |
-| `scenarios/onboarding_own.jsonl` | Four additional scenarios |
-| `tests/test_approval.py` | Twenty local tests |
-| `results-public-repeat3.json` | Public evaluation evidence |
-| `results-own-repeat3-utf8.json` | Successful additional evaluation evidence |
-| `RESULTS.md` | Results, failure analysis and limitations |
-| `PRECOMMIT_REVIEW.md` | Secret-check scope and earlier hash findings |
-| `templates/` | Supplied templates, not completed peer reviews |
+| `tests/test_approval.py` | Decisions, edits, idempotency and write recovery |
+| `tests/test_conversation.py` | Fake-client model loop, multi-action flow, errors and receipts |
+| `tests/test_round2.py` | Recipient types, API names, information retention and SDK retries |
+| `tests/test_appointment_continuation.py` | Persisted slot correction |
+| `tests/test_completion_check.py` | Premature final answers and continuation |
+| `tests/test_independent_actions.py`, `tests/test_request_plan.py` | Separate eligibility, queued items and approval boundaries |
+| `tests/test_evidence_quotes.py` | Recorded quoted-evidence response and invalid evidence |
+| `tests/fixtures/` | Normalized failures used for regression tests |
+| `scenarios/` | Public, additional, workflow and second-review cases |
+| `RESULTS.md`, `CHANGELOG.md` | Results, failures and review changes |
 
-## 🎬 Suggested 10-minute demonstration
+## ⚠️ Limits and review status
 
-| Time | Demonstration |
-|---|---|
-| 0–2 minutes | Explain the goal and identify a blocked contract |
-| 2–4 minutes | Propose a laptop request; show that execution waits |
-| 4–6 minutes | Demonstrate an eligible decision and its actual effect |
-| 6–8 minutes | Show rejection or a controlled service failure |
-| 8–10 minutes | Explain tests, recovery design and limitations |
+The system uses mock data and simulated identities. Generated extra text can repeat receipts, offer unsolicited help or overstate task completion; R2-04 contains observed examples. Code-written receipts and actual effects are the execution evidence.
 
-Use the saved evaluation evidence as a fallback if the model service is
-unavailable. A failure demonstration should explain what happened and
-show that the system did not claim a successful write.
+The queue covers omitted IT requests after refusal, not general planning. Exact quotes do not prove correct intent interpretation. Task-note duplicate checks cover exact arguments within one thread. Arabic status labels are supported, but localization is incomplete.
 
-## 🔐 Precommit checks
-
-From `phase2`:
-
-```powershell
-.\.venv\Scripts\python.exe -X utf8 tools\precommit_check.py
-```
-
-This scans Phase 2. Earlier repository-wide findings in Phase 1 hash
-metadata are documented in [PRECOMMIT_REVIEW.md](PRECOMMIT_REVIEW.md).
-The supplied checker remains unchanged.
-
-## ⚠️ Current limitations
-
-- Identity is simulated; production authentication is not implemented.
-- The backend is a mock system and the interface is command-line only.
-- General requests requiring multiple approved actions need further verification.
-- Task-note duplicate tracking covers exact arguments within one thread.
-- Model-written explanations can vary and include unnecessary contract context.
-- Hidden-test results and independent peer review are not part of these scores.
-- Phase 1 RAG and Phase 2 actions remain separate workflows.
-
-## 📌 Review status
-
-Implementation, recorded evaluations, setup documentation and clean-copy
-unit verification are available. Peer review, mentor evaluation and the
-demonstration are separate delivery steps.
-
-## 🏗️ Architecture: from a request to a controlled action
-
-### Components and responsibilities
-
-| Component | Responsibility |
-|---|---|
-| User and CLI (`agent_cli.py`) | Receive a request, simulated user identity and conversation/thread identifier. |
-| Azure-hosted language model | Interpret the request and select available tools through the OpenAI SDK. |
-| Pydantic argument models | Check argument types, allowed values and unexpected fields. Validation alone does not authorize an action. |
-| Python agent controller | Apply the approval workflow, preserve pending proposals and control execution. |
-| PeopleHub tools (`peoplehub/`) | Read mock onboarding records and enforce access and business rules for simulated writes. |
-| Persistent thread state | Preserve conversations, proposals and execution information across CLI processes. |
-| Human approver | Approve, reject or edit an eligible pending proposal. |
-| Evaluation harness and tests | Check replies, approval behavior, actual database effects and recovery behavior. |
-
-### Request and approval flow
-
-1. **Receive:** The CLI receives the user's message and simulated identity.
-2. **Investigate:** The model selects read tools to obtain relevant PeopleHub records.
-3. **Validate:** Python validates tool arguments; PeopleHub checks access and business rules.
-4. **Choose a path:**
-   - Read-only request: return an answer grounded in retrieved records.
-   - Permitted task note: perform the low-risk write without an approval request.
-   - Action requiring approval: save a proposal and return `awaiting_approval`. The proposed write has not happened.
-   - Disallowed action: explain the restriction.
-5. **Human decision:** A later `resume` command supplies the decision and approver identity. Python checks whether that person is eligible.
-6. **Recheck:** For a newly approved or edited proposal, validate the permitted changes and recheck the applicable rules.
-7. **Execute:** Save execution information before the approved write. Retryable service failures receive at most one retry using the same idempotency key.
-8. **Report:** Save and return the actual outcome. Rejection and failed execution are reported explicitly.
-
-### Example: an IT account and a laptop
-
-If the recorded contract is still blocked, a claim that HR approved it by phone does not satisfy the IT account prerequisite.
-
-The agent explains why the account cannot proceed. A laptop request may still proceed through its own eligibility and human-approval checks. Approval does not override an unmet business rule.
-
-### Trust boundaries
-
-- Model-generated arguments and user statements are not proof of authorization.
-- The model does not choose the identity of the person approving a proposal.
-- Human approval and business-rule eligibility are separate checks.
-- CLI identities are simulated for this exercise; production authentication is outside this implementation.
-- PeopleHub is a mock system: these actions do not alter real HR records or send real email.
-
-### How this relates to Phase 1
-
-Phase 1 retrieves supporting information and generates an answer.
-
-Phase 2 reads operational records and performs controlled actions through tools, with human approval where required. The two workflows live in the same repository; Phase 2 does not integrate the Phase 1 retrieval pipeline.
+The mentor confirmed completion of the Learning Coach peer review. Reciprocal review of this PR and mentor acceptance are not confirmed. The private suite has not been rerun for this code. Any demonstration required by the original brief remains separate.
